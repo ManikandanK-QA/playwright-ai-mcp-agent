@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": "curated local demo requirements",
+  "items": [
+    {
+      "id": "LOGIN_001",
+      "summary": "A standard operator can sign in and reach the order ledger",
+      "risk": "primary happy path"
+    },
+    {
+      "id": "LOGIN_002",
+      "summary": "An invalid password is rejected with a readable message",
+      "risk": "authentication failure path"
+    },
+    {
+      "id": "ORDERS_001",
+      "summary": "The order ledger can be filtered by shipped status",
+      "risk": "data rendering and filtering"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playwright-ai-mcp-agent"
+version = "0.1.0"
+description = "A guarded Playwright QA agent with deterministic tests, MCP tools and opt-in AI workflows."
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "pydantic>=2.12,<3",
+  "httpx>=0.28,<1",
+  "playwright==1.65.1",
+  "mcp>=2.3,<3",
+  "defusedxml>=0.7,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=9,<10",
+  "pytest-playwright>=0.7,<1",
+  "ruff>=0.17,<1",
+  "mypy>=1.18,<3",
+  "types-defusedxml>=0.7,<1",
+]
+
+[project.scripts]
+playwright-ai-mcp-agent = "playwright_ai_mcp_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "smoke: fast high-value deterministic checks",
+  "regression: full deterministic browser coverage",
+  "unit: no browser required",
+  "security: guardrail and prompt-injection tests",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["playwright_ai_mcp_agent"]
+exclude = ["\\.venv", "artifacts"]
+
+[[tool.mypy.overrides]]
+module = ["mcp.*"]
+ignore_missing_imports = true

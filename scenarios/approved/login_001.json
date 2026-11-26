@@ -1,0 +1,61 @@
+{
+  "id": "login_001",
+  "source": "curated:requirements.json",
+  "scenario": {
+    "id": "login_001",
+    "goal": "A standard operator can sign in and reach the order ledger",
+    "steps": [
+      {
+        "action": "navigate",
+        "selector": null,
+        "value": null,
+        "path": "/",
+        "text": null
+      },
+      {
+        "action": "fill",
+        "selector": "data-test=username",
+        "value": "demo",
+        "path": null,
+        "text": null
+      },
+      {
+        "action": "fill",
+        "selector": "data-test=password",
+        "value": "demo-pass",
+        "path": null,
+        "text": null
+      },
+      {
+        "action": "click",
+        "selector": "data-test=login-submit",
+        "value": null,
+        "path": null,
+        "text": null
+      },
+      {
+        "action": "expect_text",
+        "selector": null,
+        "value": null,
+        "path": null,
+        "text": "OpsBoard dashboard"
+      },
+      {
+        "action": "click",
+        "selector": "data-test=orders-link",
+        "value": null,
+        "path": null,
+        "text": null
+      },
+      {
+        "action": "expect_text",
+        "selector": null,
+        "value": null,
+        "path": null,
+        "text": "Order ledger"
+      }
+    ]
+  },
+  "approved_at": "2026-11-26T19:49:33+00:00",
+  "approval_hash": "4850b18b61660142bd548a03ec8da9890e15beeb1900a4db55d2d0c6e33b9e9b"
+}
