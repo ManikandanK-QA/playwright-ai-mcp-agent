@@ -208,9 +208,11 @@ execute a step, promote a scenario or change its own instructions.
 | `AI_ENABLED=true` real provider without key | exit 2 with explicit guidance |
 | MCP invalid marker / report kind / requirement | rejected before any process starts |
 | MCP stdio `tools/list` | five expected tools returned |
+| CI | run `45887231155` succeeded; uploaded JUnit shows 52 tests, 0 failures, 0 errors |
 
-CI results are linked by the badge above and recorded in
-[TEST_STRATEGY.md](TEST_STRATEGY.md).
+The executed report is published at
+<https://manikandank-qa.github.io/playwright-ai-mcp-agent/>. Full run history and evidence are
+recorded in [TEST_STRATEGY.md](TEST_STRATEGY.md).
 
 ## Repository layout
 

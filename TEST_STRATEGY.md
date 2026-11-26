@@ -78,8 +78,15 @@ The workflow is `.github/workflows/ci.yml`. It installs the package with dev ext
 Chromium, runs format/lint/type/full-test gates, builds the report from the executed JUnit file,
 uploads evidence and publishes Pages on `main`.
 
-_Exact CI run IDs and the post-docs verification run will be recorded here after the first
-remote run completes._
+| Run | Commit | Outcome | Evidence |
+| --- | --- | --- | --- |
+| [45887032765](https://github.com/ManikandanK-QA/playwright-ai-mcp-agent/actions/runs/45887032765) | `e373858` | Initial push: format, lint, type and test gates passed; Pages step failed because the token was read-only. | Step log showed `Permission ... denied to github-actions[bot]`; fixed by granting `contents: write`. |
+| [45887231155](https://github.com/ManikandanK-QA/playwright-ai-mcp-agent/actions/runs/45887231155) | `7b39e1b` | **Success** in 1m9s; every step including Pages publication green. | Downloaded `qa-evidence` artifact: `<testsuite ... errors="0" failures="0" skipped="0" tests="52" time="5.159">`. |
+
+The published report is at
+<https://manikandank-qa.github.io/playwright-ai-mcp-agent/> and is built from the JUnit file
+uploaded by the successful run. A docs-only verification push follows this evidence update; its
+result is visible on the Actions badge and in the workflow run list.
 
 ## Why the report is trustworthy
 
